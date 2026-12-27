@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lock Killer</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-state="idle">
+    <header class="titlebar" data-tauri-drag-region>
+      <span class="wordmark" data-tauri-drag-region>Lock Killer</span>
+      <div class="window-controls">
+        <button id="win-min" aria-label="Minimize">
+          <svg viewBox="0 0 12 12"><path class="bar" d="M1 6h10" /></svg>
+        </button>
+        <button id="win-max" aria-label="Maximize">
+          <svg viewBox="0 0 12 12">
+            <path class="corner a" d="M1.5 5V1.5H5" />
+            <path class="corner b" d="M7 10.5h3.5V7" />
+            <path class="corner c" d="M7 1.5h3.5V5" />
+            <path class="corner d" d="M5 10.5H1.5V7" />
+          </svg>
+        </button>
+        <button id="win-close" aria-label="Close">
+          <svg viewBox="0 0 12 12"><path class="arm a" d="m2 2 8 8" /><path class="arm b" d="m10 2-8 8" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="pane">
+      <div class="wash" aria-hidden="true"></div>
+      <svg class="lock" viewBox="-170 -170 340 340" aria-hidden="true">
+        <clipPath id="window"><rect x="-70" y="-6" width="140" height="80" /></clipPath>
+        <g class="dial"></g>
+        <path class="pointer" d="M0-134l-7 11h14z" />
+        <g class="body">
+          <path class="shackle" d="M-42 20V-46a42 42 0 0 1 84 0V20" />
+          <rect class="case" x="-78" y="-18" width="156" height="110" rx="28" />
+          <path class="keyhole" d="M0 14a14 14 0 0 1 7.500 25.800l4 20.200h-23l4-20.200A14 14 0 0 1 0 14z" />
+          <g clip-path="url(#window)"><text id="count" y="59" text-anchor="middle"></text></g>
+        </g>
+      </svg>
+      <div class="says" aria-live="polite">
+        <h1 id="headline"></h1>
+        <p id="detail"></p>
+      </div>
+      <form id="form">
+        <input
+          id="path"
+          type="text"
+          placeholder="Paste a path"
+          aria-label="Path of a file or folder"
+          autocomplete="off"
+          spellcheck="false"
+          autofocus
+        />
+        <div class="picks">
+          <button type="button" id="pick-file">File</button>
+          <button type="button" id="pick-folder">Folder</button>
+        </div>
+      </form>
+    </main>
+
+    <section id="side" aria-labelledby="side-title" inert>
+      <div class="side-head">
+        <h2 id="side-title">In use by</h2>
+        <div id="side-actions"></div>
+      </div>
+      <div class="scroller">
+        <div class="rows"><ul id="list"></ul></div>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
